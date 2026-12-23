@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luyện nói C-M-E-C-I – Cluster 1</title>
+<script>
+/* ===== CÔ DÁN LINK WEB APP (Apps Script, kết thúc bằng /exec) VÀO GIỮA HAI DẤU NGOẶC KÉP ===== */
+const API_URL = "https://script.google.com/macros/s/AKfycbxuQKa4IIiPNiW9hEX2Vhe11isGibI5njoAYYCkiPauw45NsMs7vBOO_MZUh4MF-DSk/exec";
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#14232b;--mute:#56656c;--teal:#0f4c5c;--band:#0f4c5c;--soft:#e2eef0;--line:#d5e3e6;--coral:#e4572e;--ok:#1d7a46;--kw:#fde3d9}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1b21;--ink:#e8f0f2;--mute:#9fb2b8;--band:#0b3a46;--soft:#16313a;--line:#24444e;--ok:#6fd39a;--kw:#4a2518}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 16px;background:var(--soft);font-weight:600}
+button:disabled{opacity:.55;cursor:default}
+button.pri{background:var(--teal);color:#fff}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+input{border:1px solid var(--line);border-radius:12px;background:var(--bg);min-height:48px;padding:8px 14px;font-size:16px;width:100%}
+a{color:inherit}
+.hidden{display:none!important}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--band);color:#fff}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:14px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand svg{flex:none}
+.brand b{display:block;font-size:18px;line-height:1.2}
+.brand span{font-size:13px;opacity:.8}
+.who{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.who button{background:rgba(255,255,255,.14);color:#fff}
+.badge{display:inline-block;min-width:22px;padding:0 6px;border-radius:11px;background:var(--coral);color:#fff;font-size:13px;line-height:22px;text-align:center;margin-inline-start:6px}
+#demo{background:#fff3cd;color:#5c4400;padding:10px 0;font-size:14px}
+</style>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="Trang chủ">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#e4572e"/><rect x="15" y="8" width="10" height="16" rx="5" fill="#fff"/><path d="M11 20a9 9 0 0 0 18 0M20 29v4M15 33h10" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+      <div><b>Luyện nói C-M-E-C-I</b><span id="clusterName"></span></div>
+    </a>
+    <div class="who hidden" id="who">
+      <span id="whoName"></span>
+      <button type="button" id="btnMine">Bài đã nộp<span id="newBadge" class="badge hidden"></span></button>
+      <button type="button" id="btnLogout">Đổi tên</button>
+    </div>
+  </div>
+</header>
+<div id="demo" class="hidden"><div class="wrap">Chế độ xem thử: trang chưa được nối với Google Sheet của giáo viên, nên chưa nộp được bài. Ghi âm và nghe lại trên máy vẫn dùng được.</div></div>
+
+<main>
+
+<style>
+#vLogin{padding:40px 0 64px}
+.login{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+@media(max-width:760px){.login{grid-template-columns:minmax(0,1fr);gap:24px}}
+.login h1{font-size:clamp(32px,5vw,48px);line-height:1.08;margin:0 0 14px}
+.login p{color:var(--mute);margin:0 0 10px;max-width:60ch}
+.chainv{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.chainv span{background:var(--soft);border-radius:10px;padding:6px 12px;font-weight:600}
+.chainv span b{color:var(--coral)}
+form.card{background:var(--soft);border-radius:20px;padding:24px;display:grid;gap:14px}
+form.card label{font-weight:600;display:grid;gap:6px}
+form.card small{color:var(--mute);font-weight:400}
+.err{color:var(--coral);font-weight:600;margin:0}
+</style>
+<section id="vLogin" class="wrap hidden">
+  <div class="login">
+    <div>
+      <h1>Nói từng câu, rồi nói thành đoạn.</h1>
+      <p>Mỗi topic có 9 bước: nói 5 câu lẻ theo gợi ý (gist), rồi ghép dần 2, 3, 4 câu và cuối cùng nói cả đoạn. Mỗi bước em ghi âm, nghe lại rồi nộp cho cô.</p>
+      <p>Gist là các cụm từ đi với nhau thật chặt (collocation). Từ tô màu là từ vựng C1–C2: bấm vào để xem nghĩa.</p>
+      <div class="chainv" aria-label="Chuỗi lập luận"><span><b>C</b>laim</span><span><b>M</b>echanism</span><span><b>E</b>vidence</span><span><b>C</b>oncession</span><span><b>I</b>mplication</span></div>
+    </div>
+    <form class="card" id="loginForm" autocomplete="on">
+      <label>Họ và tên<input id="inName" name="name" required maxlength="60" autocomplete="name"></label>
+      <label>Lớp<input id="inCls" name="cls" required maxlength="20" placeholder="VD: 11A1"></label>
+      <label>Mã PIN <small>4–6 chữ số do em tự đặt. Nhớ mã này để xem lại bài trên máy khác.</small>
+        <input id="inPin" name="pin" required inputmode="numeric" pattern="[0-9]{4,6}" maxlength="6" autocomplete="off"></label>
+      <button class="pri" type="submit">Bắt đầu</button>
+      <p class="err" id="loginErr" role="alert"></p>
+    </form>
+  </div>
+</section>
+
+<style>
+#vHome{padding:28px 0 64px}
+#vHome h2{font-size:clamp(26px,4vw,36px);line-height:1.1;margin:0 0 6px}
+.lead{color:var(--mute);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.tcard{display:flex;flex-direction:column;gap:8px;text-align:start;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:16px;min-height:0;font-weight:400}
+.tcard:hover{border-color:var(--teal)}
+.tcard .top{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--mute)}
+.tcard b{font-size:19px;line-height:1.25}
+.tcard p{margin:0;color:var(--mute);font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bar{height:8px;border-radius:4px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--coral);border-radius:4px}
+.type{border:1px solid var(--line);border-radius:8px;padding:0 6px;font-weight:600}
+</style>
+<section id="vHome" class="wrap hidden">
+  <h2>Chọn một topic</h2>
+  <p class="lead" id="homeLead"></p>
+  <div class="grid" id="topicGrid"></div>
+</section>
+
+<style>
+#vTopic{padding:20px 0 64px}
+.back{margin-bottom:12px}
+.prompt{font-size:clamp(20px,2.6vw,26px);line-height:1.3;margin:6px 0 16px;font-weight:600}
+.tmeta{color:var(--mute);font-size:14px}
+.steps{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x proximity}
+.steps button{flex:none;scroll-snap-align:start;min-width:44px;background:var(--bg);border:1px solid var(--line);font-weight:600}
+.steps button[aria-current=step]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.steps button.done::after{content:" ✓";color:var(--ok)}
+.steps button[aria-current=step].done::after{color:#fff}
+.panel{border:1px solid var(--line);border-radius:20px;padding:20px;margin-top:6px}
+.panel h3{margin:0 0 4px;font-size:22px}
+.instr{color:var(--mute);margin:0 0 16px}
+.role{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.role .tag{width:48px;height:48px;border-radius:12px;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:700;font-size:18px}
+.role .rname{font-weight:700}
+.role .rname span{color:var(--mute);font-weight:400}
+.gist{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center}
+.gist .cw{display:inline-flex;align-items:center;gap:6px;max-width:100%}
+.gist .chunk{background:var(--soft);border-radius:10px;padding:4px 10px;font-size:17px}
+.gist .sl{color:var(--mute)}
+.kw{background:var(--kw);color:inherit;border-radius:6px;padding:0 4px;font-weight:700;cursor:pointer;border-bottom:2px solid var(--coral)}
+.links{font-size:14px;color:var(--mute);margin-top:4px}
+</style>
+
+<style>
+.rec{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;background:var(--soft);border-radius:18px;padding:18px;margin-top:16px}
+.recbtn{width:84px;height:84px;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center;padding:0}
+.recbtn svg{width:34px;height:34px}
+.recbtn.on{animation:pulse 1.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(228,87,46,.55)}70%{box-shadow:0 0 0 16px rgba(228,87,46,0)}100%{box-shadow:0 0 0 0 rgba(228,87,46,0)}}
+.timer{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}
+.meter{height:10px;border-radius:5px;background:var(--bg);overflow:hidden;margin-top:6px}
+.meter i{display:block;height:100%;width:0;background:var(--teal)}
+.rstate{color:var(--mute);font-size:14px;margin-top:4px}
+.preview{margin-top:14px;display:grid;gap:10px}
+.preview audio,.mitem audio{width:100%}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.msg{font-weight:600;margin:10px 0 0}
+.msg.ok{color:var(--ok)}
+.msg.bad{color:var(--coral)}
+.upl{font-size:14px;margin-top:10px;color:var(--mute)}
+.upl label{text-decoration:underline;cursor:pointer}
+.model{background:var(--bg);border-left:4px solid var(--teal);padding:10px 14px;margin-top:10px;border-radius:0 10px 10px 0}
+.nextrow{display:flex;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}
+</style>
+
+<style>
+.refs{margin-top:28px}
+.refs h3{font-size:20px;margin:0 0 4px}
+.refs ol{padding-inline-start:20px;margin:8px 0 0}
+.refs li{margin-bottom:12px}
+.refs .use{font-size:13px;color:var(--mute)}
+.refs .note{font-size:14px;margin:2px 0}
+.refs a{font-size:14px;overflow-wrap:anywhere}
+.refs .foot{font-size:14px;color:var(--mute)}
+</style>
+<section id="vTopic" class="wrap hidden">
+  <button type="button" class="back" id="btnBack">← Tất cả topic</button>
+  <div class="tmeta" id="tMeta"></div>
+  <p class="prompt" id="tPrompt"></p>
+  <nav class="steps" id="stepNav" aria-label="Các bước"></nav>
+  <div class="panel" id="panel"></div>
+  <div class="refs" id="refs"></div>
+</section>
+
+<style>
+#vMine{padding:24px 0 64px}
+#vMine h2{font-size:clamp(26px,4vw,36px);line-height:1.1;margin:0 0 6px}
+.mgroup h3{font-size:18px;margin:22px 0 6px}
+.mitem{border-top:1px solid var(--line);padding:14px 0;display:grid;gap:8px}
+.mhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.mhead b{font-weight:600}
+.mhead span{color:var(--mute);font-size:14px}
+.tc{background:var(--soft);border-radius:12px;padding:10px 14px;white-space:pre-line}
+.tc b{display:block;font-size:13px;color:var(--mute);font-weight:600}
+.tc.none{color:var(--mute);background:none;padding:0}
+.tc.new{outline:2px solid var(--coral)}
+</style>
+<section id="vMine" class="wrap hidden">
+  <button type="button" class="back" id="btnBack2">← Tất cả topic</button>
+  <h2>Bài em đã nộp</h2>
+  <p class="lead">Nghe lại bản ghi và đọc nhận xét của cô. Danh sách tải từ máy chủ, nên em xem được trên mọi máy nếu nhập đúng họ tên, lớp và mã PIN.</p>
+  <div id="mineList"></div>
+</section>
+
+</main>
+
+<style>
+#pop{position:absolute;z-index:10;max-width:300px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.18);font-size:15px}
+#pop b{font-size:17px}
+#pop .lv{display:inline-block;margin-inline-start:6px;background:var(--teal);color:#fff;border-radius:6px;padding:0 6px;font-size:12px;vertical-align:2px}
+#pop .col{color:var(--mute);font-size:14px;margin-top:4px}
+</style>
+<div id="pop" role="dialog" aria-live="polite" hidden></div>
+
+<script>
+/* Nội dung luyện nói – Cluster 1: How People Learn
+   Nguồn ý và bằng chứng: tài liệu "Speaking Contest Scaffolding – 185 Topics in 12 Clusters"
+   (Cluster 1: Evidence bank E1–E12, Key concepts, Core tensions, Model argument, Real cases).
+   Cú pháp: [[từ]] hoặc [[dạng xuất hiện|từ gốc]] để đánh dấu từ vựng C1–C2. */
+
+const CLUSTER = {
+  id: "c1",
+  title: "Cluster 1 – How People Learn",
+  subtitle: "15 topic · chuỗi lập luận C-M-E-C-I · 60 từ vựng C1–C2"
+};
+
+const ROLES = {
+  C:  { en: "Claim",       vi: "Luận điểm",  hint: "Nêu quan điểm trong một câu rõ ràng.",
+        links: ["In my view, …", "I firmly believe that …"] },
+  M:  { en: "Mechanism",   vi: "Cơ chế",     hint: "Giải thích vì sao / bằng cách nào điều đó xảy ra.",
+        links: ["This is because …", "The underlying reason is that …", "What drives this is …"] },
+  E:  { en: "Evidence",    vi: "Bằng chứng", hint: "Đưa ra nghiên cứu, số liệu hoặc trường hợp thật.",
+        links: ["Indeed, a study found that …", "For instance, …", "Research shows that …"] },
+  Co: { en: "Concession",  vi: "Nhượng bộ",  hint: "Chỉ ra chỗ luận điểm không còn đúng.",
+        links: ["Admittedly, …", "That said, …", "Of course, …"] },
+  I:  { en: "Implication", vi: "Hàm ý",      hint: "Vậy thì sao? Điều gì nên thay đổi?",
+        links: ["Therefore, … should …", "That is why …", "So the real question is …"] }
+};
+
+/* Nguồn. Mục có link: Evidence bank / Real cases. Mục không link: khái niệm trong tài liệu. */
+const SOURCES = {
+  E1:  { label: "E1. Testing beats re-reading (2006)",
+         note: "Tự kiểm tra: nhớ 61% sau một tuần; chỉ đọc lại: 40%. Lưu ý: thí nghiệm trong phòng lab với văn bản ngắn.",
+         links: [["Roediger & Karpicke, Psychological Science", "https://pubmed.ncbi.nlm.nih.gov/16507066/"],
+                 ["WashU summary", "https://source.washu.edu/2006/04/repeated-testing-better-than-repeated-studying/"]] },
+  E2:  { label: "E2. Active classes beat lectures (2014)",
+         note: "Phân tích 225 nghiên cứu đại học (khoa học, toán): điểm thi cao hơn khoảng 6%; tỉ lệ trượt 34% (giảng thuyết trình) so với 22% (học chủ động). Lưu ý: \"active learning\" gồm nhiều phương pháp; thảo luận tổ chức kém có thể phí thời gian.",
+         links: [["Freeman et al., PNAS", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4060654/"]] },
+  E3:  { label: "E3. Students misjudge what works (2019)",
+         note: "Lớp vật lý Harvard: học chủ động đạt điểm cao hơn nhưng cảm thấy học được ít hơn; sự vất vả bị hiểu nhầm là thất bại. Lưu ý: một trường, một môn.",
+         links: [["Deslauriers et al. 2019, PNAS", "https://pubmed.ncbi.nlm.nih.gov/31484770/"]] },
+  E4:  { label: "E4. \"Learning styles\" are a myth (2008)",
+         note: "Tổng quan 2008: không có bằng chứng đủ mạnh rằng dạy theo \"phong cách học\" giúp học tốt hơn; phương pháp nên phụ thuộc vào nội dung (bơi thì học bằng cách làm, lịch sử thì đọc).",
+         links: [["Pashler et al., Psychological Science in the Public Interest", "https://www.psychologicalscience.org/journals/pspi/j.1539-6053.2009.01038.x/"]] },
+  E5:  { label: "E5. Homework helps teenagers more than children",
+         note: "Tổng quan các nghiên cứu ở Mỹ 1987–2003: bài tập về nhà gắn với kết quả học tập, mạnh hơn nhiều ở lớp 7–12; quá tải thì phản tác dụng. Lưu ý: phần lớn là nghiên cứu tương quan.",
+         links: [["Duke University summary of Cooper et al. 2006", "https://today.duke.edu/2006/03/homework.html"]] },
+  E6:  { label: "E6. Rewards can backfire",
+         note: "Trẻ mẫu giáo được hứa thưởng giấy khen khi vẽ về sau ít chọn vẽ hơn. Lưu ý: tổng quan 128 nghiên cứu cho thấy lời khen tích cực làm tăng hứng thú; phần thưởng hữu hình được hứa trước mới làm giảm hứng thú. Điểm số để thông tin khác điểm số để chạy theo.",
+         links: [["Stanford Bing School on Lepper's study", "https://bingschool.stanford.edu/news/mark-lepper-intrinsic-motivation-extrinsic-motivation-and-process-learning"],
+                 ["Deci, Koestner & Ryan 1999", "https://depts.washington.edu/techdocs/papers/deciExtrinsicRewardsAndIntrinsicMotivation99.pdf"]] },
+  E7:  { label: "E7. Language learning age (2018)",
+         note: "Bài kiểm tra ngữ pháp trực tuyến với khoảng 670.000 người: khả năng học ngữ pháp còn mạnh đến khoảng 17,4 tuổi rồi giảm dần. Lưu ý: người tham gia chủ yếu học qua tiếp xúc nhiều; ở trường, tổng số giờ và chất lượng dạy có thể quan trọng hơn.",
+         links: [["Hartshorne, Tenenbaum & Pinker 2018, Cognition", "https://pmc.ncbi.nlm.nih.gov/articles/PMC6559801"]] },
+  E8:  { label: "E8. Pen vs laptop is not settled",
+         note: "Nghiên cứu nổi tiếng 2014: ghi chép tay tốt hơn ghi bằng laptop; lặp lại năm 2019 chỉ thấy lợi thế nhỏ, không có ý nghĩa thống kê. Bài học: một nghiên cứu nổi tiếng chưa phải là sự thật.",
+         links: [["Morehead, Dunlosky & Rawson 2019", "https://link.springer.com/article/10.1007/s10648-019-09468-2"],
+                 ["APS on Urry et al.", "https://www.psychologicalscience.org/news/releases/no-benefit-handwriting-notes.html"]] },
+  E9:  { label: "E9. Phones and the classroom (UNESCO 2023)",
+         note: "Ít bằng chứng vững chắc rằng công nghệ số làm tăng giá trị giáo dục; chỉ cần để điện thoại gần bên đã ảnh hưởng xấu đến việc học ở 14 nước. Lưu ý: cấm thiết bị không dạy học sinh cách quản lý thiết bị.",
+         links: [["UNESCO GEM Report 2023", "https://gem-report-2023.unesco.org/"],
+                 ["2024 update", "https://thenews.com.pk/print/1283661-unesco-79-education-systems-at-global-level-ban-use-of-smartphones-in-schools"]] },
+  E10: { label: "E10. The home-learning experiment (2023)",
+         note: "Tổng quan 42 nghiên cứu ở 15 nước: học trong đại dịch khiến học sinh mất khoảng 35% lượng kiến thức của một năm học; học sinh nghèo chịu ảnh hưởng nặng nhất. Lưu ý: đây là dạy từ xa khẩn cấp, không phải học trực tuyến được thiết kế tốt.",
+         links: [["University of Oxford on Betthäuser et al. 2023", "https://www.ox.ac.uk/news/2023-01-30-more-one-third-years-learning-lost-pandemic-study"]] },
+  E11: { label: "E11. Free online courses did not democratise learning",
+         note: "Dữ liệu Harvard và MIT về các khoá edX (2012–2018): phần lớn người học không quay lại sau năm đầu; tỉ lệ hoàn thành thấp; hơn 80% người học đến từ các nước giàu.",
+         links: [["Reich & Ruipérez-Valiente 2019, Science", "https://tsl.mit.edu/research/the-mooc-pivot/"],
+                 ["Harvard Magazine summary", "https://www.harvardmagazine.com/2019/01/mooc"]] },
+  E12: { label: "E12. Adult literacy is slipping (OECD 2023)",
+         note: "Khảo sát 160.000 người lớn ở 31 nước: khả năng đọc hiểu giảm hoặc đứng yên ở hầu hết các nước; chỉ Phần Lan và Đan Mạch cải thiện rõ; khoảng 1/5 người lớn chỉ hiểu được văn bản đơn giản.",
+         links: [["OECD press release, Dec 2024", "https://www.oecd.org/en/about/news/press-releases/2024/12/adult-skills-in-literacy-and-numeracy-declining-or-stagnating-in-most-oecd-countries.html"]] },
+  VN:  { label: "Real case – Vietnam, Circular 32/2020",
+         note: "Học sinh THCS, THPT chỉ được dùng điện thoại trong giờ học để phục vụ việc học và khi giáo viên cho phép.",
+         links: [["Nhân Dân", "https://nhandan.vn/hieu-dung-ve-quy-dinh-cho-hoc-sinh-su-dung-dien-thoai-trong-lop-hoc-post617509.html"]] },
+  K_TESTING:  { label: "Key concept – Testing effect (retrieval practice)",
+                note: "Lấy thông tin ra khỏi trí nhớ củng cố nó mạnh hơn là nạp lại.", links: [] },
+  K_FLUENCY:  { label: "Key concept – Fluency illusion",
+                note: "Nhầm cảm giác quen thuộc (\"mình đã thấy cái này\") với việc đã thực sự nắm vững.", links: [] },
+  K_OVERJUST: { label: "Key concept – Overjustification effect",
+                note: "Phần thưởng được hứa trước có thể làm giảm hứng thú với việc vốn đã thích làm.", links: [] },
+  K_CRITICAL: { label: "Key concept – Critical period",
+                note: "Giai đoạn phát triển mà một số việc học, như ngữ pháp của một ngôn ngữ, diễn ra dễ dàng nhất.", links: [] },
+  K_TACIT:    { label: "Key concept – Tacit knowledge (Michael Polanyi)",
+                note: "Những kỹ năng không thể diễn đạt hết bằng lời, như đi xe đạp hay đọc không khí phòng họp; sách không chuyển tải được.", links: [] },
+  CT_FREEDOM: { label: "Core tension – Freedom vs structure",
+                note: "Tự học, đi học không bắt buộc và quyền tự chọn hợp với một số người nhưng làm người khác chìm nghỉm.", links: [] },
+  CT_INFO:    { label: "Core tension – Information vs knowledge",
+                note: "Tiếp cận được thông tin không giống với biết cách dùng thông tin.", links: [] },
+  CT_FEELING: { label: "Core tension – Feeling of learning vs actual learning",
+                note: "Học sinh thường đánh giá một phương pháp qua cảm giác thoải mái khi học.", links: [] },
+  CT_EARLIER: { label: "Core tension – Earlier vs better",
+                note: "Bắt đầu sớm có lợi ở một số mặt (giọng, ngữ pháp) nhưng cường độ tiếp xúc có thể quan trọng hơn.", links: [] },
+  MA1:        { label: "Model argument – Cluster 1 (lecture vs discussion)",
+                note: "Khi phải giải thích hay tranh luận, người học phải lấy ý ra khỏi trí nhớ và sắp xếp lại, nên lỗ hổng hiểu biết lộ ra; lớp lý tưởng là giải thích ngắn, đúng trọng tâm sau khi học sinh đã tự vật lộn với vấn đề.", links: [] }
+};
+
+/* 60 từ C1–C2 (từ tài liệu "Từ vựng C1–C2 xuyên chủ đề cho IELTS") */
+const GLOSSARY = {
+  "escalate": ["C1", "leo thang, trở nên nghiêm trọng hơn", "escalate into sth"],
+  "soar": ["C1", "tăng vọt", "prices/demand soar"],
+  "plunge": ["C1", "lao dốc, giảm mạnh đột ngột", "productivity/prices plunge"],
+  "accelerate": ["C1", "đẩy nhanh, tăng tốc", "accelerate the process/acquisition"],
+  "deteriorate": ["C1", "xấu đi", "conditions/abilities deteriorate"],
+  "intensify": ["C1", "tăng cường, gay gắt hơn", "intensify efforts to do sth"],
+  "fluctuate": ["C2", "dao động, lên xuống thất thường", "concentration/prices fluctuate"],
+  "wane": ["C2", "suy yếu, giảm dần", "interest/motivation wanes"],
+  "burgeoning": ["C2", "đang phát triển nhanh, nở rộ", "a burgeoning market/industry"],
+  "stabilize": ["C2", "ổn định lại", "prices/levels stabilize"],
+  "provoke": ["C1", "gây ra (phản ứng, suy nghĩ)", "provoke thought/debate/anger"],
+  "spark": ["C1", "châm ngòi, khơi mào", "spark curiosity/a debate"],
+  "foster": ["C1", "nuôi dưỡng, thúc đẩy dần", "foster engagement/creativity"],
+  "yield": ["C1", "mang lại (kết quả, lợi ích)", "yield results/benefits"],
+  "stem from": ["C1", "bắt nguồn từ", "stem from a lack of sth"],
+  "attribute": ["C1", "cho rằng (A) là do (B)", "attribute A to B"],
+  "engender": ["C2", "làm nảy sinh (cảm xúc, thái độ)", "engender a sense of sth/trust"],
+  "correlate": ["C2", "có tương quan", "correlate with sth"],
+  "herald": ["C2", "báo hiệu (sự khởi đầu)", "herald a new era / the end of sth"],
+  "dampen": ["C2", "làm giảm, làm nguội", "dampen motivation/enthusiasm"],
+  "burden": ["C1", "gánh nặng", "alleviate/ease the burden on sb"],
+  "dilemma": ["C1", "tình thế khó xử", "face the dilemma of doing sth"],
+  "combat": ["C1", "chống lại", "combat a problem/misconception"],
+  "remedy": ["C1", "biện pháp khắc phục", "a remedy for sth"],
+  "alleviate": ["C1", "làm giảm bớt", "alleviate the burden/pressure"],
+  "impede": ["C1", "cản trở (tiến trình) – trang trọng", "impede progress/concentration"],
+  "hamper": ["C2", "gây cản trở, làm chậm", "hamper efforts/a policy/ability"],
+  "hinder": ["C2", "cản trở, ngăn cản", "hinder progress/effort; hinder sb from doing"],
+  "reconcile": ["C2", "dung hoà", "reconcile A with B"],
+  "stringent": ["C2", "nghiêm ngặt", "stringent rules/standards"],
+  "worthwhile": ["C1", "đáng giá, đáng bỏ công", "a worthwhile investment"],
+  "viable": ["C1", "khả thi", "a viable option/policy/alternative"],
+  "adverse": ["C1", "bất lợi, có hại", "an adverse effect/impact on sth"],
+  "integral": ["C1", "không thể tách rời", "an integral part of sth"],
+  "detrimental": ["C1", "gây hại (trang trọng)", "a detrimental effect on sth"],
+  "indispensable": ["C1", "không thể thiếu", "indispensable for/to sth"],
+  "paramount": ["C2", "tối quan trọng", "of paramount importance"],
+  "counterproductive": ["C2", "phản tác dụng", "prove counterproductive"],
+  "advantageous": ["C2", "có lợi, mang lại lợi thế", "advantageous for/to sb"],
+  "superfluous": ["C2", "thừa, không cần thiết", "superfluous details"],
+  "contend": ["C1", "lập luận, cho rằng", "contend that …"],
+  "assert": ["C1", "khẳng định chắc chắn", "assert that …"],
+  "advocate": ["C1", "công khai ủng hộ", "advocate (doing) sth"],
+  "concede": ["C1", "thừa nhận (dù không muốn)", "concede that …"],
+  "sceptical": ["C1", "hoài nghi", "sceptical of/about sth"],
+  "compelling": ["C1", "thuyết phục, có sức nặng", "compelling evidence/reason"],
+  "substantiate": ["C2", "chứng minh bằng bằng chứng", "substantiate a claim"],
+  "posit": ["C2", "đặt ra (giả thuyết) – học thuật", "posit that …"],
+  "fallacy": ["C2", "ngụy biện, quan niệm sai lầm", "a common fallacy"],
+  "unequivocal": ["C2", "rõ ràng, dứt khoát", "unequivocal evidence/answer"],
+  "substantial": ["C1", "đáng kể, lớn", "a substantial drop/advantage"],
+  "marginal": ["C1", "rất nhỏ, không đáng kể", "a marginal difference"],
+  "unprecedented": ["C1", "chưa từng có", "unprecedented access/levels"],
+  "magnitude": ["C1", "tầm cỡ, mức độ lớn", "the magnitude of the effect"],
+  "negligible": ["C1", "không đáng kể, gần như bằng 0", "a negligible effect/advantage"],
+  "staggering": ["C1", "(con số) gây choáng váng", "a staggering 670,000 people"],
+  "pervasive": ["C2", "lan khắp, tràn lan", "a pervasive culture/distractions"],
+  "abundant": ["C2", "dồi dào, phong phú", "abundant resources/information"],
+  "myriad": ["C2", "vô số", "myriad opportunities"],
+  "meagre": ["C2", "ít ỏi", "a meagre two countries"]
+};
+
+/* Mỗi topic: chuỗi 5 câu C-M-E-Co-I. g = gist (các cụm cách nhau bằng " / "), m = câu mẫu, src = mã nguồn. */
+const TOPICS = [
+  { num: 4, type: "PR", title: "Experience vs books",
+    prompt: "Some people learn mainly through experience, while others learn mainly from books. Which source of knowledge do you think is more important, and why?",
+    chain: [
+      { r: "C", g: "practical skills / first-hand experience / [[indispensable]]",
+        m: "When it comes to practical skills, first-hand experience is [[indispensable]].", src: [] },
+      { r: "M", g: "tacit knowledge / an [[integral]] part of / any expertise / cannot be put into words",
+        m: "This is because tacit knowledge, an [[integral]] part of any expertise, cannot be fully put into words, so no book can pass it on.", src: ["K_TACIT"] },
+      { r: "E", g: "a 2008 review / fail to [[substantiate]] / the idea of \"learning styles\" / the content decides the method",
+        m: "Indeed, a 2008 review failed to [[substantiate]] the popular idea of \"learning styles\", suggesting that the content decides the method: we learn to swim by swimming, but we learn history by reading.", src: ["E4"] },
+      { r: "Co", g: "books / far more [[advantageous]] / abstract ideas / impossible to experience first-hand",
+        m: "Admittedly, books are far more [[advantageous]] for abstract ideas that we could never experience first-hand.", src: ["E4"] },
+      { r: "I", g: "schools / [[reconcile]] / textbook knowledge / with hands-on practice",
+        m: "Schools should therefore [[reconcile]] textbook knowledge with hands-on practice rather than treat them as rivals.", src: [] }
+    ] },
+
+  { num: 14, type: "MA", title: "Compulsory class attendance",
+    prompt: "Should university students be required to attend classes, or should attendance be optional? Use reasons and examples to support your view.",
+    chain: [
+      { r: "C", g: "compulsory attendance / a [[viable]] policy / provided that / classes are genuinely interactive",
+        m: "Compulsory attendance is a [[viable]] policy, provided that classes are genuinely interactive.", src: [] },
+      { r: "M", g: "in-class discussion / [[foster]] / active engagement / explain and apply ideas",
+        m: "This is because in-class discussion [[fosters|foster]] active engagement: students have to explain and apply ideas instead of passively absorbing them.", src: ["MA1"] },
+      { r: "E", g: "a 2014 analysis of 225 studies / a [[substantial]] drop in / failure rates / from 34% to 22%",
+        m: "A 2014 analysis of 225 university science and maths studies found a [[substantial]] drop in failure rates with active learning, from 34% to 22%.", src: ["E2"] },
+      { r: "Co", g: "\"active learning\" / cover many methods / badly run discussions / [[stringent]] attendance rules / [[counterproductive]]",
+        m: "That said, \"active learning\" covers many methods, and forcing students into badly run discussions under [[stringent]] attendance rules would be [[counterproductive]].", src: ["E2"] },
+      { r: "I", g: "[[advocate]] / compulsory attendance / only for / well-designed interactive sessions",
+        m: "I would therefore [[advocate]] compulsory attendance only for well-designed interactive sessions.", src: [] }
+    ] },
+
+  { num: 17, type: "PR", title: "Self-study vs a teacher",
+    prompt: "Some people prefer to learn on their own, while others prefer to learn with a teacher. Which do you prefer, and why?",
+    chain: [
+      { r: "C", g: "for most learners / guidance from a teacher / of [[paramount]] importance",
+        m: "For most learners, guidance from a teacher is of [[paramount]] importance.", src: [] },
+      { r: "M", g: "without external structure / motivation / [[wane]] / after the first few weeks",
+        m: "This is because, without external structure, motivation tends to [[wane]] after the first few weeks.", src: ["CT_FREEDOM"] },
+      { r: "E", g: "Harvard and MIT data / free edX courses / [[compelling]] evidence / most learners never return after their first year",
+        m: "Harvard and MIT data on free edX courses from 2012 to 2018 provide [[compelling]] evidence: most learners never returned after their first year, and completion rates stayed low.", src: ["E11"] },
+      { r: "Co", g: "self-study / [[worthwhile]] / for highly disciplined learners / freedom suits some and sinks others",
+        m: "Admittedly, self-study can be [[worthwhile]] for highly disciplined learners, since freedom suits some people even as it sinks others.", src: ["CT_FREEDOM"] },
+      { r: "I", g: "online courses / regular contact with tutors / a [[remedy]] for / high dropout rates",
+        m: "Online courses should therefore build in regular contact with tutors as a [[remedy]] for high dropout rates.", src: ["E11"] }
+    ] },
+
+  { num: 39, type: "AD", title: "Technology helps students learn more, faster",
+    prompt: "Do you agree or disagree with the following statement? Technology has made it easier and faster for students to learn.",
+    chain: [
+      { r: "C", g: "the idea that / technology automatically speeds up learning / largely a [[fallacy]]",
+        m: "The idea that technology automatically speeds up learning is largely a [[fallacy]], because access to information is not the same as knowledge.", src: ["CT_INFO"] },
+      { r: "M", g: "constant notifications / [[impede]] / sustained concentration",
+        m: "Constant notifications [[impede]] the sustained concentration that deep learning requires.", src: [] },
+      { r: "E", g: "UNESCO's 2023 report / the mere proximity of a phone / a [[detrimental]] effect on / learning in 14 countries",
+        m: "UNESCO's 2023 report found that the mere proximity of a phone had a [[detrimental]] effect on learning in 14 countries.", src: ["E9"] },
+      { r: "Co", g: "information / so [[abundant]] / banning devices / not teach students to manage them",
+        m: "Admittedly, with information now so [[abundant]], simply banning devices does not teach students how to manage them.", src: ["E9"] },
+      { r: "I", g: "[[advocate]] / a middle path / Vietnam's Circular 32/2020 / phones only for learning, with permission",
+        m: "That is why I would [[advocate]] a middle path like Vietnam's Circular 32/2020, which allows phones in class only for learning and only with the teacher's permission.", src: ["VN"] }
+    ] },
+
+  { num: 68, type: "MA", title: "Daily homework",
+    prompt: "Should teachers assign homework to students every day? Use specific reasons and examples to support your answer.",
+    chain: [
+      { r: "C", g: "for teenagers / regular homework / [[yield]] / measurable benefits",
+        m: "For teenagers, regular homework [[yields|yield]] measurable benefits.", src: [] },
+      { r: "M", g: "much of this benefit / [[stem from]] / retrieval practice",
+        m: "Much of this benefit [[stems from|stem from]] retrieval practice: pulling information out of memory strengthens it.", src: ["K_TESTING"] },
+      { r: "E", g: "a review of US studies, 1987–2003 / homework / [[correlate]] with achievement / far more strongly in grades 7–12",
+        m: "A review of US studies from 1987 to 2003 found that homework [[correlated|correlate]] with achievement far more strongly in grades 7 to 12 than in primary school.", src: ["E5"] },
+      { r: "Co", g: "[[concede]] / most of these studies / correlational / motivated students / simply do more homework",
+        m: "I [[concede]], however, that most of these studies are correlational, so motivated students may simply do more homework.", src: ["E5"] },
+      { r: "I", g: "short daily tasks / rather than heavy assignments / [[alleviate]] / the [[burden]] on students",
+        m: "Teachers should therefore set short daily tasks rather than heavy assignments, to [[alleviate]] the [[burden]] on students, since overload becomes counterproductive.", src: ["E5"] }
+    ] },
+
+  { num: 69, type: "MA", title: "A subject you have never studied",
+    prompt: "If you could study a subject that you have never had the opportunity to study, what would it be? Explain your choice.",
+    chain: [
+      { r: "C", g: "Japanese / open up / [[myriad]] opportunities / in Vietnam's job market",
+        m: "If I could study a new subject, I would choose Japanese, as it opens up [[myriad]] opportunities in Vietnam's job market.", src: [] },
+      { r: "M", g: "the ability to absorb new grammar / [[deteriorate]] / after a critical period",
+        m: "Timing matters, because our ability to absorb new grammar seems to [[deteriorate]] after a critical period in adolescence.", src: ["K_CRITICAL"] },
+      { r: "E", g: "an online grammar test / a [[staggering]] 670,000 people / ability stays strong / until about 17.4",
+        m: "An online grammar test taken by a [[staggering]] 670,000 people suggests that this ability stays strong until about 17.4 and then declines steadily.", src: ["E7"] },
+      { r: "Co", g: "most participants / heavy exposure / a few lessons a week / only a [[marginal]] difference",
+        m: "Admittedly, most participants learned through heavy exposure, so a few lessons a week may make only a [[marginal]] difference.", src: ["E7"] },
+      { r: "I", g: "[[unprecedented]] access to / online resources / start now / rather than wait until university",
+        m: "With [[unprecedented]] access to online resources, students like me should start now rather than wait until university.", src: [] }
+    ] },
+
+  { num: 72, type: "AD", title: "Grades encourage learning",
+    prompt: "Do you agree or disagree with the following statement? Grades (marks) encourage students to learn.",
+    chain: [
+      { r: "C", g: "[[sceptical]] of / the belief that / grades always encourage learning",
+        m: "I am [[sceptical]] of the belief that grades always encourage students to learn.", src: [] },
+      { r: "M", g: "expected rewards / [[dampen]] / intrinsic motivation / the overjustification effect",
+        m: "Expected rewards can [[dampen]] intrinsic motivation, a phenomenon known as the overjustification effect.", src: ["K_OVERJUST"] },
+      { r: "E", g: "a classic experiment / promise pre-school children a certificate / an [[adverse]] effect / draw less in their free time",
+        m: "In a classic experiment, promising pre-school children a certificate for drawing had an [[adverse]] effect: they later chose to draw less in their free time.", src: ["E6"] },
+      { r: "Co", g: "the evidence / not [[unequivocal]] / a review of 128 studies / positive feedback raises interest",
+        m: "Admittedly, the evidence is not [[unequivocal]]: a review of 128 studies found that positive feedback actually raises interest.", src: ["E6"] },
+      { r: "I", g: "an exam culture as [[pervasive]] as ours / grades / to inform / not prizes to chase",
+        m: "In an exam culture as [[pervasive]] as ours, schools should use grades to inform students, not as prizes to chase.", src: ["E6"] }
+    ] },
+
+  { num: 76, type: "AD", title: "A foreign language from the first school year",
+    prompt: "Do you agree or disagree with the following statement? Children should begin learning a foreign language as soon as they start school.",
+    chain: [
+      { r: "C", g: "[[assert]] / children benefit from / starting a foreign language / in their first school year",
+        m: "I would [[assert]] that children benefit from starting a foreign language in their first school year.", src: [] },
+      { r: "M", g: "early exposure / [[accelerate]] / the acquisition of grammar / within the critical period",
+        m: "Early exposure [[accelerates|accelerate]] the acquisition of grammar, as young learners are still within the critical period.", src: ["K_CRITICAL"] },
+      { r: "E", g: "a grammar test taken by 670,000 people / researchers / [[posit]] / ability stays strong until about 17.4",
+        m: "Based on a grammar test taken by around 670,000 people, researchers [[posit]] that grammar-learning ability stays strong until about 17.4 and then declines.", src: ["E7"] },
+      { r: "Co", g: "an early start / a [[negligible]] effect / only a few lessons a week / intensity of exposure",
+        m: "Admittedly, an early start may have a [[negligible]] effect if children get only a few lessons a week, since intensity of exposure may matter more.", src: ["E7", "CT_EARLIER"] },
+      { r: "I", g: "a shortage of qualified teachers / [[hamper]] / any early-start policy",
+        m: "The priority should therefore be training qualified teachers, as a shortage of them would [[hamper]] any early-start policy.", src: ["E7"] }
+    ] },
+
+  { num: 108, type: "PR", title: "Advice from others vs personal experience",
+    prompt: "Some people learn best from the advice of others, while others prefer to learn from their own experience. Which way of learning is better, and why?",
+    chain: [
+      { r: "C", g: "[[contend]] / advice grounded in evidence / more reliable than / personal experience",
+        m: "I would [[contend]] that advice grounded in evidence is often more reliable than personal experience.", src: [] },
+      { r: "M", g: "familiarity / [[engender]] / a false sense of mastery / the fluency illusion",
+        m: "This is because familiarity can [[engender]] a false sense of mastery, the so-called fluency illusion.", src: ["K_FLUENCY"] },
+      { r: "E", g: "Harvard physics classes / scored higher / felt they had learned less / [[attribute]] the effort to failure",
+        m: "In Harvard physics classes, students in active sessions scored higher yet felt they had learned less, because they [[attributed|attribute]] the effort to failure.", src: ["E3"] },
+      { r: "Co", g: "one university and one subject / personal experience / a [[viable]] guide / when advice clearly fails",
+        m: "Admittedly, the Harvard finding comes from a single university and subject, so personal experience remains a [[viable]] guide when advice clearly fails us.", src: ["E3"] },
+      { r: "I", g: "the best way to / [[combat]] / the fluency illusion / test advice against real results",
+        m: "The best way to [[combat]] the fluency illusion is to test advice against our real results rather than our feelings.", src: ["K_FLUENCY", "CT_FEELING"] }
+    ] },
+
+  { num: 116, type: "PR", title: "Learning by doing, reading or listening",
+    prompt: "People learn in different ways: some by doing things, others by reading, and others by listening. Which way of learning works best, in your opinion?",
+    chain: [
+      { r: "C", g: "of the three / learning by doing / [[yield]] / the most durable results",
+        m: "Of the three, learning by doing [[yields|yield]] the most durable results.", src: [] },
+      { r: "M", g: "researchers / [[attribute]] this advantage / to the testing effect / pull information out of memory",
+        m: "Researchers [[attribute]] this advantage to the testing effect: pulling information out of memory strengthens it more than putting it in again.", src: ["K_TESTING"] },
+      { r: "E", g: "the [[magnitude]] of the effect / a 2006 experiment / 61% vs 40% / a week later",
+        m: "The [[magnitude]] of the effect is striking: in a 2006 experiment, students who tested themselves remembered 61% of a passage a week later, compared with 40% for those who only re-read it.", src: ["E1"] },
+      { r: "Co", g: "[[concede]] / a lab study with short texts / say little about / complex practical skills",
+        m: "I [[concede]] that this was a lab study with short texts, so it says little about complex practical skills.", src: ["E1"] },
+      { r: "I", g: "self-testing / a simple [[remedy]] for / ineffective revision",
+        m: "Self-testing is therefore a simple [[remedy]] for the hours students waste on ineffective revision.", src: [] }
+    ] },
+
+  { num: 157, type: "PR", title: "Studying at home with technology vs at school",
+    prompt: "Some people believe that students learn better at home using technology such as computers and the internet; others believe they learn better at school. Which view do you agree with?",
+    chain: [
+      { r: "C", g: "despite / the [[burgeoning]] market for online learning / studying at school / the better option",
+        m: "Despite the [[burgeoning]] market for online learning, studying at school remains the better option for most students.", src: [] },
+      { r: "M", g: "at home / constant distractions / [[hinder]] / sustained effort / no teacher to notice",
+        m: "At home, constant distractions [[hinder]] sustained effort, and no teacher is there to notice when a student falls behind.", src: ["CT_FREEDOM"] },
+      { r: "E", g: "a review of 42 studies in 15 countries / a severe [[adverse]] impact / about 35% of a normal year's learning",
+        m: "A review of 42 studies in 15 countries found that pandemic schooling had a severe [[adverse]] impact: students lost about 35% of a normal year's learning, and poorer students were hit hardest.", src: ["E10"] },
+      { r: "Co", g: "supporters of online learning / [[contend]] / emergency remote teaching / not well-designed online learning",
+        m: "Supporters of online learning [[contend]], however, that this was emergency remote teaching, not well-designed online learning.", src: ["E10"] },
+      { r: "I", g: "the pandemic / not [[herald]] / the end of the classroom / online tools support, not replace",
+        m: "The pandemic, then, did not [[herald]] the end of the classroom; online tools should support schools, not replace them.", src: [] }
+    ] },
+
+  { num: 163, type: "MA", title: "Is literacy more important today?",
+    prompt: "Is the ability to read and write more important today than it was in the past? Explain your view with reasons and examples.",
+    chain: [
+      { r: "C", g: "the amount of written information / we face every day / [[soar]] / literacy matters more than ever",
+        m: "Literacy matters more than ever, because the amount of written information we face every day has [[soared|soar]].", src: [] },
+      { r: "M", g: "weak reading skills / [[hamper]] / people's ability / to evaluate sources",
+        m: "Weak reading skills [[hamper]] people's ability to evaluate sources, leaving them open to misinformation.", src: ["CT_INFO"] },
+      { r: "E", g: "the OECD's 2023 survey / 160,000 adults in 31 countries / declined or, at best, [[stabilize]] / a [[meagre]] two improved",
+        m: "The OECD's 2023 survey of 160,000 adults in 31 countries found that literacy had declined or, at best, [[stabilized|stabilize]] in most countries; a [[meagre]] two, Finland and Denmark, improved significantly.", src: ["E12"] },
+      { r: "Co", g: "videos and podcasts / a [[viable]] alternative to reading / for everyday news",
+        m: "Admittedly, videos and podcasts are now a [[viable]] alternative to reading for everyday news.", src: [] },
+      { r: "I", g: "schools / [[intensify]] their efforts / build deep reading skills / one adult in five",
+        m: "Schools should therefore [[intensify]] their efforts to build deep reading skills, since about one adult in five can only understand simple texts.", src: ["E12"] }
+    ] },
+
+  { num: 167, type: "MA", title: "Computers vs library books",
+    prompt: "Some people think that computers and the internet have made library books unnecessary. Do you agree? Explain your position.",
+    chain: [
+      { r: "C", g: "neither computers nor library books / [[superfluous]]",
+        m: "In my view, neither computers nor library books are [[superfluous]].", src: [] },
+      { r: "M", g: "computers / [[advantageous]] for quick searches / books / better suited to focused reading",
+        m: "Each serves a different purpose: computers are [[advantageous]] for quick searches, while books are better suited to focused reading.", src: [] },
+      { r: "E", g: "a famous 2014 study / handwritten notes beat laptop notes / a 2019 replication / only a [[negligible]] advantage",
+        m: "A famous 2014 study found that handwritten notes beat laptop notes, but a 2019 replication found only a [[negligible]] advantage.", src: ["E8"] },
+      { r: "Co", g: "computers / bring / [[pervasive]] distractions / that books do not",
+        m: "Admittedly, computers bring [[pervasive]] distractions that books do not.", src: ["E9"] },
+      { r: "I", g: "one famous study / not a fact / stay [[sceptical]] of / eye-catching headlines",
+        m: "The wider lesson is that one famous study is not a fact, so we should stay [[sceptical]] of eye-catching headlines about screens and paper.", src: ["E8"] }
+    ] },
+
+  { num: 175, type: "PR", title: "Lecture vs discussion classes",
+    prompt: "Do you prefer classes in which the teacher does most of the talking, or classes in which students take part in discussion? Explain why.",
+    chain: [
+      { r: "C", g: "discussion classes / [[provoke]] / deeper thinking / than lectures",
+        m: "I prefer discussion classes because they [[provoke]] deeper thinking than lectures.", src: [] },
+      { r: "M", g: "classmates challenge my ideas / [[spark]] / genuine curiosity / expose gaps in understanding",
+        m: "When classmates challenge my ideas, it [[sparks|spark]] genuine curiosity and exposes gaps in my understanding.", src: ["MA1"] },
+      { r: "E", g: "a 2014 analysis of 225 studies / [[compelling]] evidence / exam scores about 6% higher / with active learning",
+        m: "A 2014 analysis of 225 studies offers [[compelling]] evidence: exam scores were about 6% higher with active learning.", src: ["E2"] },
+      { r: "Co", g: "a badly run discussion / [[counterproductive]] / waste valuable class time",
+        m: "Admittedly, a badly run discussion can be [[counterproductive]], wasting valuable class time.", src: ["E2"] },
+      { r: "I", g: "teachers / face the [[dilemma]] of / covering the syllabus or allowing discussion / short explanations + structured debate",
+        m: "Teachers who face the [[dilemma]] of covering the syllabus or allowing discussion can combine short explanations with structured debate.", src: ["MA1"] }
+    ] },
+
+  { num: 184, type: "PR", title: "Studying alone vs in a group",
+    prompt: "Some students prefer to study alone, while others prefer to study with a group of students. Which do you prefer, and why?",
+    chain: [
+      { r: "C", g: "studying in a group / [[worthwhile]] / provided that / members quiz each other",
+        m: "Studying in a group is [[worthwhile]], provided that members quiz each other rather than simply chat.", src: [] },
+      { r: "M", g: "friendly competition / [[engender]] / a sense of accountability / every question = retrieval practice",
+        m: "Friendly competition [[engenders|engender]] a sense of accountability, and every question turns revision into retrieval practice.", src: ["K_TESTING"] },
+      { r: "E", g: "a 2006 experiment / self-testing / a [[substantial]] advantage / 61% vs 40% a week later",
+        m: "A 2006 experiment showed a [[substantial]] advantage for self-testing: students remembered 61% of a passage a week later, compared with 40% after re-reading.", src: ["E1"] },
+      { r: "Co", g: "concentration / [[fluctuate]] in groups / productivity / [[plunge]] / when a session turns social",
+        m: "Admittedly, concentration tends to [[fluctuate]] in groups, and productivity can [[plunge]] when a session turns social.", src: [] },
+      { r: "I", g: "a clear agenda and a time limit / stop minor disagreements / [[escalate]] into arguments",
+        m: "Groups should therefore agree on a clear agenda and a time limit, which also stops minor disagreements from [[escalating|escalate]] into arguments.", src: [] }
+    ] }
+];
+
+/* 9 bước cho mỗi topic: 5 câu lẻ rồi ghép dần thành đoạn */
+const STEPS = [
+  { id: "s1", label: "Câu 1 – Claim",       roles: ["C"] },
+  { id: "s2", label: "Câu 2 – Mechanism",   roles: ["M"] },
+  { id: "s3", label: "Câu 3 – Evidence",    roles: ["E"] },
+  { id: "s4", label: "Câu 4 – Concession",  roles: ["Co"] },
+  { id: "s5", label: "Câu 5 – Implication", roles: ["I"] },
+  { id: "s6", label: "Ghép 2 câu: C + M",   roles: ["C", "M"] },
+  { id: "s7", label: "Ghép 3 câu: C + M + E", roles: ["C", "M", "E"] },
+  { id: "s8", label: "Ghép 4 câu: C + M + E + C", roles: ["C", "M", "E", "Co"] },
+  { id: "s9", label: "Cả đoạn: C-M-E-C-I",  roles: ["C", "M", "E", "Co", "I"] }
+];
+
+</script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+};
+const API = (typeof API_URL === 'string' && /^https:\/\/script\.google\.com\//.test(API_URL.trim())) ? API_URL.trim() : '';
+const TYPES = { AD: 'Đồng ý / Không đồng ý', PR: 'Chọn một phương án', MA: 'Nêu và bảo vệ quan điểm' };
+const ICON_MIC = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+const ICON_STOP = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>';
+
+let user = LS.get('sp_user', null);
+let mine = [];                 /* bài đã nộp (từ máy chủ + vừa nộp) */
+const local = {};              /* bản ghi trong phiên: key "num|stepId" -> {blob,url,dur,mime} */
+const audioUrls = {};          /* id bài -> object URL đã tải về */
+let cur = { num: null, step: 0 };
+let rec = null;                /* trạng thái đang ghi âm */
+
+$('clusterName').textContent = CLUSTER.title;
+if (!API) $('demo').classList.remove('hidden');
+
+/* ---------- Hiển thị chữ có từ vựng tô màu ---------- */
+function marked(text) {
+  let out = '', last = 0;
+  const re = /\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g; let m;
+  while ((m = re.exec(text))) {
+    out += esc(text.slice(last, m.index));
+    const lemma = (m[2] || m[1]).trim();
+    out += '<b class="kw" tabindex="0" role="button" data-w="' + esc(lemma) + '">' + esc(m[1]) + '</b>';
+    last = re.lastIndex;
+  }
+  return out + esc(text.slice(last));
+}
+const plain = text => text.replace(/\[\[([^\]|]+)(?:\|[^\]]+)?\]\]/g, '$1');
+function gistHtml(g) {
+  const parts = g.split(' / ');
+  return parts.map((c, i) => '<span class="cw"><span class="chunk">' + marked(c.trim()) + '</span>' + (i < parts.length - 1 ? '<span class="sl">/</span>' : '') + '</span>').join('');
+}
+
+/* ---------- API ---------- */
+async function api(payload) {
+  if (!API) throw new Error('Trang chưa được nối với Google Sheet của giáo viên.');
+  const res = await fetch(API, { method: 'POST', body: JSON.stringify(payload) });
+  const data = await res.json();
+  if (!data.ok) throw new Error(data.error || 'Máy chủ báo lỗi.');
+  return data;
+}
+const cred = () => ({ name: user.name, cls: user.cls, pin: user.pin });
+
+async function loadMine() {
+  if (!API || !user) return;
+  try {
+    const d = await api(Object.assign({ action: 'mine' }, cred()));
+    mine = d.items || [];
+  } catch (e) { /* vẫn dùng được, chỉ thiếu danh sách */ }
+  updateBadge();
+  if (!$('vHome').classList.contains('hidden')) renderHome();
+  if (!$('vTopic').classList.contains('hidden') && !rec && !local[keyOf()]) renderTopic();
+  if (!$('vMine').classList.contains('hidden')) renderMine();
+}
+
+const doneSet = () => new Set(mine.map(i => i.topicNum + '|' + i.stepId));
+const lastSub = (num, stepId) => mine.find(i => String(i.topicNum) === String(num) && i.stepId === stepId);
+
+function updateBadge() {
+  const seen = LS.get('sp_seen', '');
+  const n = mine.filter(i => i.comment && i.commentTime && i.commentTime > seen).length;
+  $('newBadge').textContent = n;
+  $('newBadge').classList.toggle('hidden', !n);
+}
+
+/* ---------- Điều hướng ---------- */
+function show(id) {
+  ['vLogin', 'vHome', 'vTopic', 'vMine'].forEach(v => $(v).classList.toggle('hidden', v !== id));
+  $('who').classList.toggle('hidden', id === 'vLogin');
+  window.scrollTo(0, 0);
+}
+function route() {
+  stopRecording(true);
+  hidePop();
+  if (!user) { show('vLogin'); return; }
+  $('whoName').textContent = user.name + ' · ' + user.cls;
+  const h = location.hash.slice(1);
+  const m = h.match(/^t(\d+)(?:-s(\d))?$/);
+  if (m && TOPICS.some(t => t.num === Number(m[1]))) {
+    cur.num = Number(m[1]); cur.step = m[2] ? Math.min(8, Math.max(0, Number(m[2]) - 1)) : firstTodo(cur.num);
+    show('vTopic'); renderTopic();
+  } else if (h === 'mine') { show('vMine'); renderMine(); }
+  else { show('vHome'); renderHome(); }
+}
+function firstTodo(num) {
+  const d = doneSet();
+  const i = STEPS.findIndex(s => !d.has(num + '|' + s.id));
+  return i < 0 ? 8 : i;
+}
+window.addEventListener('hashchange', route);
+
+/* ---------- Đăng nhập ---------- */
+$('loginForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('inName').value.trim().replace(/\s+/g, ' ');
+  const cls = $('inCls').value.trim().replace(/\s+/g, ' ');
+  const pin = $('inPin').value.trim();
+  if (!name || !cls) { $('loginErr').textContent = 'Em nhập đủ họ tên và lớp nhé.'; return; }
+  if (!/^\d{4,6}$/.test(pin)) { $('loginErr').textContent = 'Mã PIN gồm 4–6 chữ số.'; return; }
+  user = { name, cls, pin };
+  LS.set('sp_user', user);
+  $('loginErr').textContent = '';
+  location.hash = 'home';
+  route();
+  loadMine();
+});
+$('btnLogout').addEventListener('click', () => {
+  if (hasUnsent() && !window.confirm('Em có bản ghi chưa nộp. Vẫn đổi tên?')) return;
+  user = null; mine = []; LS.del('sp_user');
+  $('loginForm').reset();
+  location.hash = '';
+  route();
+});
+$('btnMine').addEventListener('click', () => { location.hash = 'mine'; });
+$('btnBack').addEventListener('click', () => { location.hash = 'home'; });
+$('btnBack2').addEventListener('click', () => { location.hash = 'home'; });
+
+/* ---------- Trang chủ ---------- */
+function renderHome() {
+  const d = doneSet();
+  const total = TOPICS.length * STEPS.length;
+  const done = TOPICS.reduce((a, t) => a + STEPS.filter(s => d.has(t.num + '|' + s.id)).length, 0);
+  $('homeLead').textContent = CLUSTER.subtitle + ' · Em đã nộp ' + done + '/' + total + ' bước.';
+  $('topicGrid').innerHTML = TOPICS.map(t => {
+    const n = STEPS.filter(s => d.has(t.num + '|' + s.id)).length;
+    return '<button type="button" class="tcard" data-num="' + t.num + '">' +
+      '<span class="top"><span>Topic #' + t.num + '</span><span class="type" title="' + esc(TYPES[t.type] || '') + '">' + t.type + '</span></span>' +
+      '<b>' + esc(t.title) + '</b><p>' + esc(t.prompt) + '</p>' +
+      '<span class="bar"><i style="width:' + Math.round(n / STEPS.length * 100) + '%"></i></span>' +
+      '<span class="tmeta">' + n + '/9 bước đã nộp</span></button>';
+  }).join('');
+}
+$('topicGrid').addEventListener('click', e => {
+  const b = e.target.closest('.tcard'); if (b) location.hash = 't' + b.dataset.num;
+});
+
+/* ---------- Trang topic ---------- */
+const topic = () => TOPICS.find(t => t.num === cur.num);
+const keyOf = () => cur.num + '|' + STEPS[cur.step].id;
+
+function renderTopic() {
+  const t = topic(); if (!t) return;
+  const d = doneSet();
+  $('tMeta').textContent = 'Topic #' + t.num + ' · ' + t.title + ' · ' + (TYPES[t.type] || t.type);
+  $('tPrompt').textContent = t.prompt;
+  $('stepNav').innerHTML = STEPS.map((s, i) =>
+    '<button type="button" data-i="' + i + '" class="' + (d.has(t.num + '|' + s.id) ? 'done' : '') + '"' +
+    (i === cur.step ? ' aria-current="step"' : '') + ' title="' + esc(s.label) + '">' + (i + 1) + '</button>').join('');
+  const active = $('stepNav').querySelector('[aria-current]');
+  if (active && active.scrollIntoView) active.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  renderPanel();
+  renderRefs();
+}
+$('stepNav').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  location.hash = 't' + cur.num + '-s' + (Number(b.dataset.i) + 1);
+});
+
+function stepRoles() {
+  const t = topic(), s = STEPS[cur.step];
+  return s.roles.map(r => t.chain.find(c => c.r === r));
+}
+
+function renderPanel() {
+  const t = topic(), s = STEPS[cur.step], items = stepRoles();
+  const n = items.length;
+  const instr = n === 1
+    ? 'Nói một câu hoàn chỉnh, dùng đủ các cụm dưới đây. Em được đổi dạng từ (thì, số ít/nhiều) và thêm từ nối cho tự nhiên.'
+    : 'Nói ' + n + ' câu liền mạch theo thứ tự ' + s.roles.map(r => ROLES[r].en).join(' → ') + '. Dùng từ nối để các câu ăn khớp với nhau.';
+  const roleHtml = items.map(c => {
+    const R = ROLES[c.r];
+    return '<div class="role"><div class="tag">' + (c.r === 'Co' ? 'C' : c.r) + '</div><div>' +
+      '<div class="rname">' + R.en + ' <span>· ' + R.vi + ' – ' + R.hint + '</span></div>' +
+      '<div class="gist">' + gistHtml(c.g) + '</div>' +
+      (n > 1 ? '<div class="links">Từ nối gợi ý: ' + R.links.map(esc).join(' · ') + '</div>' : '') +
+      '</div></div>';
+  }).join('');
+  const L = local[keyOf()];
+  const sub = lastSub(t.num, s.id);
+  $('panel').innerHTML =
+    '<h3>Bước ' + (cur.step + 1) + '/9 · ' + esc(s.label) + '</h3><p class="instr">' + instr + '</p>' + roleHtml +
+    '<div class="rec"><button type="button" class="recbtn" id="recBtn" aria-label="Bắt đầu ghi âm">' + ICON_MIC + '</button>' +
+    '<div><div class="timer" id="recTime">0:00</div><div class="meter"><i id="recLevel"></i></div>' +
+    '<div class="rstate" id="recState">Bấm nút đỏ để ghi âm. Tối đa ' + fmtSec(maxSec()) + '.</div></div></div>' +
+    '<div class="upl">Không ghi âm được trên máy này? <label for="upFile">Tải lên file ghi âm có sẵn</label>.' +
+    '<input type="file" id="upFile" accept="audio/*" class="hidden"></div>' +
+    '<div class="preview' + (L ? '' : ' hidden') + '" id="preview">' +
+      '<b>Nghe lại bản ghi vừa rồi</b><audio controls id="pvAudio"' + (L ? ' src="' + L.url + '"' : '') + '></audio>' +
+      '<div class="actions"><button type="button" class="pri" id="btnSend">Nộp bài</button><button type="button" id="btnRedo">Ghi lại</button></div></div>' +
+    '<p class="msg" id="sendMsg" role="status"></p>' +
+    '<div id="subBox">' + subBoxHtml(sub) + '</div>' +
+    '<div class="nextrow">' +
+      (cur.step > 0 ? '<button type="button" id="btnPrev">← Bước trước</button>' : '<span></span>') +
+      (cur.step < 8 ? '<button type="button" id="btnNext">Bước tiếp theo →</button>' : '<button type="button" id="btnHome">Xong topic – về danh sách</button>') +
+    '</div>';
+  wirePanel();
+}
+
+function subBoxHtml(sub) {
+  if (!sub) return '';
+  const model = stepRoles().map(c => marked(c.m)).join(' ');
+  return '<p class="msg ok">Đã nộp lúc ' + esc(fmtTime(sub.time)) + '. Cô sẽ nghe và nhận xét. Em có thể ghi lại và nộp thêm, cô thấy được tất cả các lần nộp.</p>' +
+    '<div class="actions"><button type="button" id="btnHear" data-id="' + esc(sub.id) + '">▶ Nghe bài đã nộp</button>' +
+    '<button type="button" id="btnModel" aria-expanded="false">Xem câu mẫu</button></div>' +
+    '<div id="hearBox"></div>' +
+    '<div class="model hidden" id="modelBox"><b>Câu mẫu (một cách nói, không phải đáp án duy nhất)</b><br>' + model + '</div>' +
+    (sub.comment ? '<div class="tc" style="margin-top:10px"><b>Nhận xét của cô</b>' + esc(sub.comment) + '</div>' : '');
+}
+
+function wirePanel() {
+  $('recBtn').addEventListener('click', () => rec ? stopRecording() : startRecording());
+  $('btnRedo').addEventListener('click', () => { clearLocal(); $('preview').classList.add('hidden'); $('sendMsg').textContent = ''; startRecording(); });
+  $('btnSend').addEventListener('click', send);
+  $('upFile').addEventListener('change', onUpload);
+  if ($('btnPrev')) $('btnPrev').addEventListener('click', () => { location.hash = 't' + cur.num + '-s' + cur.step; });
+  if ($('btnNext')) $('btnNext').addEventListener('click', () => { location.hash = 't' + cur.num + '-s' + (cur.step + 2); });
+  if ($('btnHome')) $('btnHome').addEventListener('click', () => { location.hash = 'home'; });
+  wireSubBox();
+}
+function wireSubBox() {
+  if ($('btnModel')) $('btnModel').addEventListener('click', e => {
+    const open = $('modelBox').classList.toggle('hidden') === false;
+    e.currentTarget.setAttribute('aria-expanded', open);
+    e.currentTarget.textContent = open ? 'Ẩn câu mẫu' : 'Xem câu mẫu';
+  });
+  if ($('btnHear')) $('btnHear').addEventListener('click', e => playSubmitted(e.currentTarget.dataset.id, $('hearBox'), e.currentTarget));
+}
+
+/* ---------- Nguồn của các ý ---------- */
+function renderRefs() {
+  const t = topic(); const uses = {};
+  t.chain.forEach(c => c.src.forEach(k => { (uses[k] = uses[k] || []).push(ROLES[c.r].en); }));
+  const keys = Object.keys(uses);
+  const noSrc = t.chain.filter(c => !c.src.length).map(c => ROLES[c.r].en);
+  $('refs').innerHTML = '<h3>Nguồn của các ý trong bài</h3>' +
+    '<p class="foot">Lấy từ tài liệu Speaking Contest Scaffolding – Cluster 1 (Evidence bank, Key concepts, Core tensions, Real cases).</p>' +
+    '<ol>' + keys.map(k => {
+      const s = SOURCES[k]; if (!s) return '';
+      return '<li><b>' + esc(s.label) + '</b> <span class="use">– dùng ở: ' + esc(uses[k].join(', ')) + '</span>' +
+        '<div class="note">' + esc(s.note) + '</div>' +
+        (s.links.length ? s.links.map(([l, u]) => '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(l) + '</a>').join(' · ') : '<span class="use">Khái niệm trong tài liệu, không kèm link.</span>') +
+        '</li>';
+    }).join('') + '</ol>' +
+    (noSrc.length ? '<p class="foot">Câu ' + esc(noSrc.join(', ')) + ' là lập luận của người nói, không dựa vào nghiên cứu cụ thể. Em có thể thay bằng ý của mình.</p>' : '');
+}
+
+/* ---------- Ghi âm ---------- */
+const maxSec = () => 60 + 40 * (STEPS[cur.step].roles.length - 1);
+const fmtSec = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+function fmtTime(iso) {
+  if (!iso) return '';
+  const d = new Date(iso);
+  return d.toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' });
+}
+function pickMime() {
+  if (!window.MediaRecorder || !MediaRecorder.isTypeSupported) return '';
+  return ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'].find(m => MediaRecorder.isTypeSupported(m)) || '';
+}
+function setState(text, bad) {
+  const el = $('recState'); if (!el) return;
+  el.textContent = text; el.style.color = bad ? 'var(--coral)' : '';
+}
+
+async function startRecording() {
+  if (rec) return;
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
+    setState('Trình duyệt này không ghi âm được. Hãy mở trang bằng Chrome hoặc Safari bản mới, hoặc dùng "Tải lên file ghi âm có sẵn".', true);
+    return;
+  }
+  let stream;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+  } catch (err) {
+    const why = err && err.name === 'NotFoundError' ? 'Không tìm thấy micro trên máy.' :
+      'Trình duyệt chưa cho dùng micro. Mở trang bằng Chrome hoặc Safari (không mở trong Zalo, Facebook), bấm biểu tượng ổ khoá cạnh địa chỉ trang để cho phép micro, rồi thử lại.';
+    setState(why, true);
+    return;
+  }
+  const mime = pickMime();
+  let mr;
+  try { mr = mime ? new MediaRecorder(stream, { mimeType: mime, audioBitsPerSecond: 32000 }) : new MediaRecorder(stream); }
+  catch (e) { mr = new MediaRecorder(stream); }
+  const chunks = [];
+  const key = keyOf();
+  rec = { mr, stream, chunks, start: Date.now(), key, timer: null, raf: 0, ctx: null };
+  mr.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+  mr.onstop = () => finishRecording(rec && rec.mr === mr ? rec : null, mr, chunks, key);
+  mr.start(1000);
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    const ctx = new AC(); const src = ctx.createMediaStreamSource(stream); const an = ctx.createAnalyser();
+    an.fftSize = 512; src.connect(an); rec.ctx = ctx;
+    const buf = new Uint8Array(an.fftSize);
+    const tick = () => {
+      an.getByteTimeDomainData(buf);
+      let peak = 0; for (let i = 0; i < buf.length; i++) peak = Math.max(peak, Math.abs(buf[i] - 128));
+      const lv = $('recLevel'); if (lv) lv.style.width = Math.min(100, peak / 64 * 100) + '%';
+      if (rec) rec.raf = requestAnimationFrame(tick);
+    };
+    tick();
+  } catch (e) { /* không có thanh âm lượng cũng không sao */ }
+  const btn = $('recBtn'); btn.classList.add('on'); btn.innerHTML = ICON_STOP; btn.setAttribute('aria-label', 'Dừng ghi âm');
+  setState('Đang ghi âm… bấm lại để dừng.');
+  rec.timer = setInterval(() => {
+    const s = (Date.now() - rec.start) / 1000;
+    const t = $('recTime'); if (t) t.textContent = fmtSec(s);
+    if (s >= maxSec()) stopRecording();
+  }, 250);
+}
+
+function stopRecording(silent) {
+  if (!rec) return;
+  const r = rec; rec = null;
+  r.silent = !!silent;
+  clearInterval(r.timer); cancelAnimationFrame(r.raf);
+  r.dur = Math.round((Date.now() - r.start) / 1000);
+  try { r.ctx && r.ctx.close(); } catch (e) {}
+  if (r.mr.state !== 'inactive') { r.mr.onstop = () => finishRecording(r, r.mr, r.chunks, r.key); r.mr.stop(); }
+  r.stream.getTracks().forEach(t => t.stop());
+  const btn = $('recBtn');
+  if (btn) { btn.classList.remove('on'); btn.innerHTML = ICON_MIC; btn.setAttribute('aria-label', 'Bắt đầu ghi âm'); }
+  const lv = $('recLevel'); if (lv) lv.style.width = '0';
+}
+
+function finishRecording(r, mr, chunks, key) {
+  if (!r || !chunks.length) return;
+  const type = (mr.mimeType || chunks[0].type || 'audio/webm');
+  const blob = new Blob(chunks, { type });
+  if (blob.size < 2000) { if (!r.silent) setState('Bản ghi quá ngắn, em thử lại nhé.', true); return; }
+  if (local[key]) URL.revokeObjectURL(local[key].url);
+  local[key] = { blob, url: URL.createObjectURL(blob), dur: r.dur || 0, mime: type };
+  if (key !== keyOf()) return;
+  $('pvAudio').src = local[key].url;
+  $('preview').classList.remove('hidden');
+  setState('Đã ghi ' + fmtSec(r.dur || 0) + '. Nghe lại rồi bấm "Nộp bài", hoặc "Ghi lại".');
+}
+
+function clearLocal() {
+  const k = keyOf();
+  if (local[k]) { URL.revokeObjectURL(local[k].url); delete local[k]; }
+}
+const hasUnsent = () => Object.keys(local).length > 0;
+
+function onUpload(e) {
+  const f = e.target.files && e.target.files[0];
+  e.target.value = '';
+  if (!f) return;
+  if (!/^audio\//.test(f.type) && !/\.(m4a|mp3|wav|webm|ogg|aac)$/i.test(f.name)) { setState('File này không phải file âm thanh.', true); return; }
+  if (f.size > 10 * 1024 * 1024) { setState('File quá lớn (tối đa 10 MB).', true); return; }
+  const key = keyOf();
+  const url = URL.createObjectURL(f);
+  const probe = new Audio(); probe.preload = 'metadata';
+  probe.onloadedmetadata = () => { if (local[key]) local[key].dur = Math.round(isFinite(probe.duration) ? probe.duration : 0); };
+  probe.src = url;
+  if (local[key]) URL.revokeObjectURL(local[key].url);
+  local[key] = { blob: f, url, dur: 0, mime: f.type || guessMime(f.name) };
+  $('pvAudio').src = url;
+  $('preview').classList.remove('hidden');
+  setState('Đã chọn file "' + f.name + '". Nghe lại rồi bấm "Nộp bài".');
+}
+function guessMime(name) {
+  const ext = (name.split('.').pop() || '').toLowerCase();
+  return { m4a: 'audio/mp4', aac: 'audio/aac', mp3: 'audio/mpeg', wav: 'audio/wav', ogg: 'audio/ogg', webm: 'audio/webm' }[ext] || 'audio/webm';
+}
+
+const toBase64 = blob => new Promise((res, rej) => {
+  const fr = new FileReader();
+  fr.onload = () => res(String(fr.result).split(',')[1] || '');
+  fr.onerror = () => rej(fr.error);
+  fr.readAsDataURL(blob);
+});
+
+async function send() {
+  const key = keyOf(), L = local[key];
+  if (!L) return;
+  const t = topic(), s = STEPS[cur.step];
+  const btn = $('btnSend'), msg = $('sendMsg');
+  if (!API) { msg.className = 'msg bad'; msg.textContent = 'Trang chưa được nối với Google Sheet của cô, nên chưa nộp được. Em báo cô nhé.'; return; }
+  btn.disabled = true; $('btnRedo').disabled = true;
+  msg.className = 'msg'; msg.textContent = 'Đang gửi bài…';
+  try {
+    const audio = await toBase64(L.blob);
+    const gist = stepRoles().map(c => ROLES[c.r].en + ': ' + plain(c.g)).join('\n');
+    const d = await api(Object.assign({ action: 'submit', topicNum: t.num, topicTitle: t.title, stepId: s.id, stepLabel: s.label,
+      gist, duration: L.dur, mime: L.mime, audio }, cred()));
+    const item = { id: d.id, time: d.time, topicNum: t.num, topic: t.title, stepId: s.id, stepLabel: s.label, duration: L.dur, comment: '', commentTime: '' };
+    mine.unshift(item);
+    audioUrls[d.id] = L.url;
+    delete local[key];
+    if (keyOf() === key) {
+      msg.className = 'msg'; msg.textContent = '';
+      $('preview').classList.add('hidden');
+      $('subBox').innerHTML = subBoxHtml(item);
+      wireSubBox();
+      const b = $('stepNav').querySelector('[data-i="' + cur.step + '"]'); if (b) b.classList.add('done');
+      setState('Bấm nút đỏ nếu em muốn ghi lại và nộp thêm.');
+    }
+  } catch (err) {
+    msg.className = 'msg bad';
+    msg.textContent = 'Chưa gửi được: ' + (err && err.message && !/fetch|network|Failed/i.test(err.message) ? err.message : 'kiểm tra kết nối mạng') + '. Bản ghi vẫn còn, em bấm "Nộp bài" lại nhé.';
+    btn.disabled = false; $('btnRedo').disabled = false;
+  }
+}
+
+async function playSubmitted(id, box, btn) {
+  if (!box) return;
+  btn.disabled = true; const old = btn.textContent; btn.textContent = 'Đang tải…';
+  try {
+    if (!audioUrls[id]) {
+      const d = await api(Object.assign({ action: 'audio', id }, cred()));
+      const bin = atob(d.data); const u8 = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+      audioUrls[id] = URL.createObjectURL(new Blob([u8], { type: d.mime }));
+    }
+    box.innerHTML = '';
+    const au = document.createElement('audio'); au.controls = true; au.src = audioUrls[id]; au.style.width = '100%';
+    box.appendChild(au);
+    au.play().catch(() => {});
+    btn.textContent = old;
+  } catch (err) {
+    btn.textContent = 'Không tải được – thử lại';
+  }
+  btn.disabled = false;
+}
+
+/* ---------- Bài đã nộp ---------- */
+function renderMine() {
+  const seen = LS.get('sp_seen', '');
+  if (!API) { $('mineList').innerHTML = '<p class="lead">Trang chưa được nối với Google Sheet nên chưa có danh sách bài.</p>'; return; }
+  if (!mine.length) { $('mineList').innerHTML = '<p class="lead">Chưa có bài nào. Nếu em đã nộp trên máy khác, kiểm tra lại họ tên, lớp và mã PIN.</p>'; return; }
+  const groups = new Map();
+  mine.forEach(i => { const k = String(i.topicNum); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(i); });
+  $('mineList').innerHTML = [...groups].map(([num, items]) =>
+    '<div class="mgroup"><h3>Topic #' + esc(num) + ' · ' + esc(items[0].topic) + '</h3>' +
+    items.map(i => '<div class="mitem"><div class="mhead"><b>' + esc(i.stepLabel) + '</b><span>' + esc(fmtTime(i.time)) +
+      (i.duration ? ' · ' + esc(i.duration) + ' giây' : '') + '</span></div>' +
+      '<div class="actions"><button type="button" data-hear="' + esc(i.id) + '">▶ Nghe lại</button></div><div data-box="' + esc(i.id) + '"></div>' +
+      (i.comment ? '<div class="tc' + (i.commentTime > seen ? ' new' : '') + '"><b>Nhận xét của cô · ' + esc(fmtTime(i.commentTime)) + '</b>' + esc(i.comment) + '</div>'
+        : '<div class="tc none">Chưa có nhận xét.</div>') + '</div>').join('') + '</div>').join('');
+  const newest = mine.reduce((a, i) => (i.commentTime && i.commentTime > a ? i.commentTime : a), seen);
+  LS.set('sp_seen', newest);
+  updateBadge();
+}
+$('mineList').addEventListener('click', e => {
+  const b = e.target.closest('[data-hear]'); if (!b) return;
+  playSubmitted(b.dataset.hear, $('mineList').querySelector('[data-box="' + b.dataset.hear + '"]'), b);
+});
+
+/* ---------- Nghĩa từ vựng ---------- */
+const pop = $('pop');
+function showPop(el) {
+  const w = el.dataset.w, g = GLOSSARY[w];
+  if (!g) return;
+  pop.innerHTML = '<b>' + esc(w) + '</b><span class="lv">' + esc(g[0]) + '</span><div>' + esc(g[1]) + '</div><div class="col">' + esc(g[2]) + '</div>';
+  pop.hidden = false;
+  const r = el.getBoundingClientRect();
+  const left = Math.max(8, Math.min(window.scrollX + r.left, window.scrollX + document.documentElement.clientWidth - pop.offsetWidth - 8));
+  pop.style.left = left + 'px';
+  pop.style.top = (window.scrollY + r.bottom + 6) + 'px';
+}
+function hidePop() { pop.hidden = true; }
+document.addEventListener('click', e => {
+  const k = e.target.closest('.kw');
+  if (k) { showPop(k); e.stopPropagation(); } else if (!e.target.closest('#pop')) hidePop();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') hidePop();
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('kw')) { e.preventDefault(); showPop(e.target); }
+});
+
+window.addEventListener('beforeunload', e => { if (hasUnsent() || rec) { e.preventDefault(); e.returnValue = ''; } });
+
+if (user) { $('inName').value = user.name; $('inCls').value = user.cls; }
+route();
+loadMine();
+}
+</script>
+</body>
+</html>
